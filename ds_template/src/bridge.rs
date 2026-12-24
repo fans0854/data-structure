@@ -1,26 +1,27 @@
-//! Rust 与受限 C++ 之间的 FFI 契约。
+//! Rust 与受限 C++ 之间的 FFI 契约（最小 HelloWorld 示例）。
 //!
-//! 这里只声明类型与函数，不写实现；具体实现在 `cpp/raw_node.{h,cc}`。
-//! 带原始指针参数的函数必须声明为 `unsafe fn`，由 `lib.rs` 中的安全封装
-//! 负责保证调用前提。
+//! - `extern "Rust"`：实现在 `ffi` 的父模块（即本文件所在的 `bridge`），
+//!   通过 `use crate::rust_hello;` 把 `main.rs` 的实现引入该模块；
+//! - `unsafe extern "C++"`：`include!` 的头文件只用于生成代码的 static_assert 校验。
+//!
+//! TODO: 替换为具体数据结构时，在此登记不透明类型（type Xxx;）、
+//!       工厂函数（fn xxx_new(...) -> UniquePtr<Xxx>）及带 # Safety 的指针函数。
+
+use crate::rust_hello;
 
 #[cxx::bridge]
-#[allow(clippy::missing_safety_doc)]
 pub mod ffi {
+    extern "Rust" {
+        // 由 Rust 实现、C++ 调用的最小回调。
+        fn rust_hello();
+    }
+
     unsafe extern "C++" {
-        include!("ds_template/cpp/raw_node.h");
+        include!("hello.h");
 
-        /// 不透明 C++ 类型：Rust 不能直接访问字段，只能通过下列函数操作。
-        type RawNode;
-
-        fn raw_node_new(value: i32) -> UniquePtr<RawNode>;
-        fn raw_node_value(node: &RawNode) -> i32;
-        fn raw_node_set_value(node: Pin<&mut RawNode>, value: i32);
-        fn raw_node_next(node: &RawNode) -> *mut RawNode;
-        /// # Safety
-        ///
-        /// `next` 必须是空指针或指向有效 `RawNode` 的指针，且其所有权可被链表接管。
-        unsafe fn raw_node_link(node: Pin<&mut RawNode>, next: *mut RawNode);
-        fn raw_node_unlink(node: Pin<&mut RawNode>);
+        // 由 C++ 实现、Rust 调用：打印问候语并回调 rust_hello()。
+        fn cpp_hello();
+        // 最小数据交互：传入两个整数，返回其和。
+        fn cpp_add(a: i32, b: i32) -> i32;
     }
 }

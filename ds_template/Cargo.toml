@@ -3,6 +3,7 @@ name = "ds_template"
 version = "0.1.0"
 edition = "2024"
 
+# cxx 负责 Rust/C++ FFI 契约；cxx-build 在构建期生成胶水并编译 C++11 源码。
 [dependencies]
 cxx = "1.0.206"
 
