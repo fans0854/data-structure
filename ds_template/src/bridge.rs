@@ -12,16 +12,16 @@ use crate::rust_hello;
 #[cxx::bridge]
 pub mod ffi {
     extern "Rust" {
-        // 由 Rust 实现、C++ 调用的最小回调。
+        /// 由 Rust 实现、C++ 调用的最小回调。
         fn rust_hello();
     }
 
     unsafe extern "C++" {
         include!("hello.h");
 
-        // 由 C++ 实现、Rust 调用：打印问候语并回调 rust_hello()。
+        /// 由 C++ 实现、Rust 调用：打印问候语并回调 rust_hello()。
         fn cpp_hello();
-        // 最小数据交互：传入两个整数，返回其和。
+        /// 最小数据交互：传入两个整数，返回其和。
         fn cpp_add(a: i32, b: i32) -> i32;
     }
 }

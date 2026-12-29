@@ -1,7 +1,10 @@
-// 构建脚本：用 cxx_build 生成 FFI 胶水并编译受限 C++11 源码。
-//
-// 目录约定：C++ 内容统一放在 cpp/ 下，cpp/include/ 放头文件（.h），cpp/source/ 放实现（.cpp）。
-// TODO: 替换为具体数据结构工程时，修改 .file(...) 与 rerun-if-changed 指向新的 C++ 源码。
+//! 构建脚本：用 cxx_build 生成 FFI 胶水并编译受限 C++11 源码。
+//!
+//! 目录约定：C++ 内容统一放在 `cpp/` 下，`cpp/include/` 放头文件（`.h`），
+//! `cpp/source/` 放实现（`.cpp`）。
+//!
+//! TODO: 替换为具体数据结构工程时，修改 `.file(...)` 与 `rerun-if-changed`
+//! 指向新的 C++ 源码。
 fn main() {
     cxx_build::bridge("src/bridge.rs")
         .include("cpp/include")

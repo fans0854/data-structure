@@ -107,7 +107,12 @@ C++ 标准固定为 **C++11**（`build.rs` 中 `-std=c++11`），与 cxx 生成�
 
 ## 注释与交接约定
 
-所有源码（Rust、C++、`build.rs`）均要求中文注释齐全：文件头说明分层与接线，不透明类型说明所有权归属，`unsafe` 处附 `SAFETY` 前提，非显然逻辑说明原因，便于后续人工接手与 review。复制本模板生成新章节时请保持这一约定。
+所有源码均要求中文注释齐全，并按语言采用各自生态的标准注释格式：
+
+| 语言 | 注释方式 | 约定 |
+| --- | --- | --- |
+| C++（`cpp/include/*.h`、`cpp/source/*.cpp`） | [Doxygen](https://www.doxygen.nl/manual/docblocks.html) | `/** @file ... @brief ... */` 文件头；函数用 `@brief` / `@param` / `@return` / `@note`；结构体成员用 `/**< ... */` 行尾注释 |
+| Rust（`src/*.rs`、`build.rs`） | [rustdoc 官方推荐](https://doc.rust-lang.org/rustdoc/how-to-write-documentation.html) | `//!` 模块级文档、`///` 条目文档、`# Errors` / `# Safety` / `# Panics` 章节、文档内链接用 `[`Type`]`；函数内部实现说明用普通 `//` |
 
 ## 使用
 
